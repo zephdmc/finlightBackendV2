@@ -11,9 +11,7 @@ const Organization = require('../models/Organization');
 const { body, param } = require('express-validator');
 const Flutterwave = require('flutterwave-node-v3');
 
-const {
-    mockVerifyPayment  // ← ADD
-} = require('../controllers/paymentController');
+
 
 // ==================== ENVIRONMENT VARIABLES ====================
 const FLW_SECRET_KEY = process.env.FLW_SECRET_KEY;
@@ -324,7 +322,6 @@ const calculateNetToOrganization = (amountPaid, targetOrgAmount = null) => {
 
 
 // ✅ NEW ROUTE
-router.post('/mock-verify', protect, mockVerifyPayment);
 
 // ============================================================
 // HYBRID DUES HELPER: Mark months as paid
